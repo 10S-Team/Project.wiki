@@ -30,7 +30,8 @@
 
 - 들여쓰기 ( indent에 관하여)
 
-  - 1번 : 4칸으로 한다. 
+  - 1번 : 4칸으로 한다. < Xcode 기본 설정
+  - 2번 : 2칸으로 한다.
 
 - 띄어쓰기
 
@@ -158,7 +159,7 @@
 
 ## 2. 네이밍
 
-기본적으로 변수/상수는 **카멜 케이스** (ex. camelCase)
+기본적으로 변수/상수, 함수 이름은 **카멜 케이스** (ex. camelCase) 그리고 숫자는 포함 X
 
 클래스나 타입의 이름은 **파스칼 케이스** (ex. PascalCase)
 
@@ -209,19 +210,71 @@
 
 - 타입이 명확한 경우는 생략, 명시적이어야 할 때는 작성
 
-- 
+  - ```swift
+    let name = "Green"
+    var profile: Profile = .init()
+    ```
 
 #### 메서드
 
+- 동사 형태가 접두사로 가야 합니다.
+
+  - ```swift
+    func makeFunction() {}
+    func loadImage() -> UIImage {}
+    ```
+
+- 사용될 단어 풀 정해보기
+
+  - make? create?
+  - fetch, load
+  - 기타 등등
+
 #### 클래스와 타입, 그리고 프로토콜
 
+- 프로토콜 ~~Protocol
+
+- 구조체 : ~~Model
+
+- 뷰모델 클래스 : ~~ViewModel
+
+  - ```swift
+    protocol CustomProtocol
+    
+    struct StudentModel {
+      let name: String
+      let number: Int
+      ...
+      
+    }
+    class SomeViewModel {
+      
+    }
+    ```
+
 #### 뷰 구조체
+
+- 무조건 @@@@View
+
+  - ```swift
+    struct ConentView: View { ... }
+    struct SomeListCellView: View { ... }
+    
+    
+    ```
+
+- View를 상속받는 Button, Image, Title 을 커스텀하게 할 때는 해당 이름을 뒤에 붙여주기
+
+  - ```swift
+    struct SelectionButton: Button { ... }
+    struct SelectedImage: Image {...}
+    ```
 
 ## 3. 프로젝트 스타일
 
 #### 폴더 구조에 대하여
 
-- App.Swift
+- ReadProductApp.Swift
 - Source
   - Extentions
     - ViewExtentions.swift // SwiftUI의 View 프로토콜 관련
@@ -250,6 +303,8 @@
     - configur.xcconfig // 노출되지 않을 설정값들
   - ML
     - model.mlmodel
+  - Animation
+    - animation.json
 
 ## 4. 브랜치 전략
 
